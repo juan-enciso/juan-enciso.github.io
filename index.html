@@ -38,6 +38,7 @@
     }
 
     *{box-sizing:border-box;}
+    [hidden]{display:none !important;}
     html{scroll-behavior:smooth;}
     @media (prefers-reduced-motion: reduce){
       html{scroll-behavior:auto;}
@@ -176,6 +177,8 @@
     .svc .fn .p{color:var(--num);}
     .svc h3{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:1.1rem;color:var(--text-hi);margin:0 0 .5rem;}
     .svc p{margin:0;color:var(--muted);font-size:.97rem;}
+    .svc .svc-link{display:inline-block;margin-top:.8rem;font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--accent);text-decoration:none;}
+    .svc .svc-link:hover{color:var(--accent-2);text-decoration:underline;}
 
     /* projects */
     .projects{display:grid;gap:1.1rem;}
@@ -199,6 +202,61 @@
     .plinks a{color:var(--accent);text-decoration:none;white-space:nowrap;}
     .plinks a:hover{color:var(--accent-2);text-decoration:underline;}
     @media (max-width:620px){.plinks{flex-direction:row;align-items:center;gap:1.2rem;}}
+
+    /* vídeos — edición */
+    .videos{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+      gap:1.1rem;align-items:start;
+    }
+    .vcard{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .16s ease;}
+    .vcard:hover{border-color:var(--line-2);}
+    .vcard[data-format="wide"]{grid-column:span 2;}
+    .vcard .vhead{
+      display:flex;align-items:center;gap:.6rem;padding:.55rem .85rem;
+      background:var(--bg-3);border-bottom:1px solid var(--line);
+      font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted);
+    }
+    .vcard .vhead b{color:var(--prop);font-weight:400;}
+    .vcard .vhead .badge{margin-left:auto;color:var(--num);font-size:.72rem;border:1px solid var(--line-2);border-radius:6px;padding:.08rem .45rem;white-space:nowrap;}
+    .vplayer{position:relative;aspect-ratio:16/9;background:#000;}
+    .vcard[data-format="short"] .vplayer{aspect-ratio:9/16;}
+    .vplayer button{
+      all:unset;cursor:pointer;position:absolute;inset:0;display:block;
+    }
+    .vplayer img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;transition:opacity .16s ease;}
+    .vplayer button:hover img{opacity:1;}
+    .vplayer .play{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:62px;height:62px;border-radius:50%;background:rgba(14,17,23,.78);
+      border:1px solid var(--line-2);display:grid;place-items:center;
+      transition:background .16s ease,transform .12s ease;
+    }
+    .vplayer .play::after{
+      content:"";margin-left:5px;width:0;height:0;
+      border-left:18px solid var(--accent);border-top:11px solid transparent;border-bottom:11px solid transparent;
+    }
+    .vplayer button:hover .play{background:rgba(14,17,23,.92);transform:translate(-50%,-50%) scale(1.06);}
+    .vplayer button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+    .vplayer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+    .vcard .vbody{padding:.9rem 1rem 1.05rem;}
+    .vcard h3{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:1rem;color:var(--text-hi);margin:0 0 .3rem;}
+    .vcard p{margin:0;color:var(--muted);font-size:.93rem;}
+    @media (max-width:620px){
+      .videos{grid-template-columns:1fr 1fr;gap:.7rem;}
+      .vcard[data-format="wide"]{grid-column:1/-1;}
+      .vcard .vhead{padding:.45rem .6rem;}
+      .vcard .vhead > span:first-child{display:none;}
+      .vcard .vhead .badge{margin-left:0;}
+      .vcard .vbody{padding:.65rem .7rem .8rem;}
+      .vcard h3{font-size:.88rem;}
+      .vcard p{font-size:.84rem;}
+      .vplayer .play{width:48px;height:48px;}
+    }
+    .videos.collapsed .vmore{display:none;}
+    .videos-more{margin-top:1.2rem;}
+    .videos-more button{cursor:pointer;font:inherit;font-family:"JetBrains Mono",monospace;font-size:.95rem;}
+    .videos-cta{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;}
+    .videos-cta .c{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--com);}
 
     /* trayectoria — git log */
     .gitlog{
@@ -269,6 +327,7 @@
         <a href="#sobre-mi">sobre-mi</a>
         <a href="#servicios">servicios</a>
         <a href="#proyectos">proyectos</a>
+        <a href="#videos">videos</a>
         <a href="#trayectoria">trayectoria</a>
       </nav>
       <a class="nav-cta" href="#contacto">contacto()</a>
@@ -353,6 +412,12 @@
             <div class="fn">automatiza<span class="p">()</span></div>
             <h3>Automatización de procesos</h3>
             <p>Automatizo tareas repetitivas para que ahorres tiempo y evites errores manuales.</p>
+          </div>
+          <div class="svc">
+            <div class="fn">video<span class="p">()</span></div>
+            <h3>Edición de vídeo para redes</h3>
+            <p>Reels, TikToks y Shorts para tu negocio: corte, ritmo, subtítulos y música, listos para publicar cada semana.</p>
+            <a class="svc-link" href="#videos">ver vídeos ↓</a>
           </div>
         </div>
       </div>
@@ -496,6 +561,82 @@
       </div>
     </section>
 
+    <!-- VÍDEOS — EDICIÓN DE VÍDEO -->
+    <!--
+      CÓMO RELLENAR:
+      1. En cada tarjeta, cambia el texto PEGA_AQUI del atributo data-video por la URL de YouTube o solo el ID.
+         Valen: https://youtu.be/XXXX, https://www.youtube.com/watch?v=XXXX,
+         https://www.youtube.com/shorts/XXXX o el ID suelto (XXXX).
+      2. data-format="short" para vídeos verticales (Reels/TikTok/Shorts),
+         data-format="wide" para horizontales.
+      Las tarjetas que se queden con PEGA_AQUI no se muestran.
+      Las 6 primeras se ven siempre; las que llevan class="vcard vmore" salen al pulsar "ver más vídeos".
+    -->
+    <section class="block" id="videos">
+      <div class="wrap">
+        <p class="sec-label">// <b>edicion-de-video</b></p>
+        <h2>Vídeos hechos por mí.</h2>
+        <p class="section-intro">Reels y Shorts pensados para que un negocio local se vea bien y se quede en la cabeza. Dale al play: cada vídeo carga al pulsarlo.</p>
+
+        <div class="videos">
+
+          <article class="vcard" data-video="https://www.youtube.com/shorts/vQk-BuzoEv4" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard" data-video="https://www.youtube.com/shorts/mHJL0kNtLhw" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard" data-video="https://www.youtube.com/shorts/LYVKg2dbscg" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard" data-video="https://www.youtube.com/shorts/BqVhmoSiWnA" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard" data-video="https://www.youtube.com/shorts/55VMCxnH-1s" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard" data-video="https://www.youtube.com/shorts/0YeoV6lQdus" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard vmore" data-video="https://www.youtube.com/shorts/mGBw81YmhsE" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard vmore" data-video="https://www.youtube.com/shorts/O4ZDeSyY8w4" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard vmore" data-video="https://www.youtube.com/shorts/bdh_yTq2unU" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard vmore" data-video="https://www.youtube.com/shorts/fkHTaxeGMjY" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard vmore" data-video="https://www.youtube.com/shorts/RTfpYVWQ48Y" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard vmore" data-video="https://www.youtube.com/watch?v=bjU303wthPo" data-format="wide">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard vmore" data-video="https://www.youtube.com/shorts/JTY8so7Y2UI" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard vmore" data-video="https://www.youtube.com/shorts/HvEwLhPPD_c" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+          <article class="vcard vmore" data-video="https://www.youtube.com/shorts/gRPkYWX9Yzw" data-format="short">
+            <div class="vplayer"></div>
+          </article>
+
+        </div>
+
+        <div class="videos-more"><button type="button" class="btn btn-ghost" id="videos-more-btn" hidden>ver más vídeos ↓</button></div>
+
+        <div class="videos-cta">
+          <a class="btn btn-primary" href="mailto:juan.enciso.software@gmail.com?subject=V%C3%ADdeos%20para%20mi%20negocio">Quiero vídeos así para mi negocio</a>
+          <span class="c">// primer vídeo de prueba sin compromiso</span>
+        </div>
+      </div>
+    </section>
+
     <!-- TRAYECTORIA -->
     <section class="block" id="trayectoria">
       <div class="wrap">
@@ -556,6 +697,57 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* Vídeos: incrustado ligero. Solo se carga YouTube cuando alguien pulsa play. */
+    (function () {
+      function videoId(v) {
+        v = (v || "").trim();
+        if (!v || v.indexOf("PEGA_AQUI") === 0) return null;
+        var m = v.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);
+        if (m) return m[1];
+        return /^[A-Za-z0-9_-]{11}$/.test(v) ? v : null;
+      }
+
+      var cards = document.querySelectorAll(".vcard");
+      var shown = 0;
+      cards.forEach(function (card) {
+        var id = videoId(card.getAttribute("data-video"));
+        if (!id) { card.remove(); return; }
+        shown++;
+        var title = "vídeo " + shown;
+        var player = card.querySelector(".vplayer");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", "Reproducir: " + title);
+        btn.innerHTML = '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg"><span class="play"></span>';
+        btn.addEventListener("click", function () {
+          var f = document.createElement("iframe");
+          f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&modestbranding=1";
+          f.title = title;
+          f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+          f.allowFullscreen = true;
+          player.innerHTML = "";
+          player.appendChild(f);
+        }, { once: true });
+        player.appendChild(btn);
+      });
+
+      /* Muestra los 6 primeros; el resto con "ver más". */
+      var grid = document.querySelector(".videos");
+      var more = document.getElementById("videos-more-btn");
+      if (grid && more && grid.querySelector(".vmore")) {
+        grid.classList.add("collapsed");
+        more.hidden = false;
+        more.addEventListener("click", function () { grid.classList.remove("collapsed"); more.hidden = true; });
+      }
+
+      /* Si aún no hay ningún vídeo pegado, se oculta la sección y su enlace del menú. */
+      if (!shown) {
+        var sec = document.getElementById("videos");
+        if (sec) sec.hidden = true;
+        document.querySelectorAll('a[href="#videos"]').forEach(function (a) { a.hidden = true; });
+      }
+    })();
   </script>
 </body>
 </html>
